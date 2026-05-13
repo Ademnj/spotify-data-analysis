@@ -41,3 +41,6 @@ tur_nese = df.groupby("track_genre")["valence"].mean().sort_values(ascending=Fal
 print("Populerlik oranları göre dans edilebilirlik oranları")
 df["populerlik_grubu"] = pd.cut(df["popularity"],bins=[0,25,50,75,100],labels=["Düşük","Orta","Yüksek","Çok Yüksek"])
 print(df.groupby("populerlik_grubu",observed=True)["danceability"].mean())
+
+tur_populerlik = df.groupby('track_genre')['popularity'].mean().sort_values(ascending=False).head(5)
+print(tur_populerlik)
